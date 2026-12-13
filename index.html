@@ -1,193 +1,368 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light only">
-<title>Kindle PTT 閱讀器</title>
+<title>Kindle PTT 大字閱讀器</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  background: #ffffff !important;
-  color: #000000 !important;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-  background: #ffffff !important;
-  color: #000000 !important;
-}
+* { box-sizing: border-box; }
 
 body {
-  padding: 28px 22px;
-  font-family: Arial, "Noto Sans TC", sans-serif;
-  font-size: 28px;
+  margin: 0;
+  padding: 18px;
+  background: #fff;
+  color: #000;
+  font-family: Arial, sans-serif;
+  font-size: 26px;
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 header {
-  text-align: center;
-  border-bottom: 4px solid #000000;
-  padding-bottom: 20px;
-  margin-bottom: 28px;
+  border-bottom: 4px solid #000;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 h1 {
-  font-size: 42px;
-  margin: 0;
-  font-weight: bold;
-  color: #000000 !important;
-}
-
-.subtitle {
-  font-size: 22px;
-  margin-top: 10px;
-  color: #000000 !important;
+  font-size: 36px;
+  line-height: 1.35;
+  margin: 0 0 8px;
 }
 
 h2 {
-  font-size: 32px;
-  border-left: 8px solid #000000;
-  padding-left: 14px;
-  margin-top: 36px;
-  margin-bottom: 18px;
-  color: #000000 !important;
+  font-size: 30px;
+  line-height: 1.4;
+  border-left: 7px solid #000;
+  padding-left: 12px;
+  margin: 26px 0 14px;
 }
 
-a {
-  color: #000000 !important;
-  text-decoration: none;
-  background: #ffffff !important;
-}
-
-.board {
-  display: block;
-  border: 3px solid #000000;
-  padding: 18px 20px;
-  margin-bottom: 16px;
-  font-weight: bold;
-  font-size: 28px;
-  background: #ffffff !important;
-  color: #000000 !important;
-}
-
-.board:focus {
-  outline: 4px solid #000000;
-}
-
-.description {
-  display: block;
-  font-size: 22px;
-  font-weight: normal;
-  margin-top: 6px;
-  color: #000000 !important;
-}
-
-.note {
-  border: 2px solid #000000;
-  padding: 18px;
-  font-size: 24px;
-  margin-top: 32px;
+.small {
+  font-size: 19px;
   line-height: 1.6;
-  background: #ffffff !important;
-  color: #000000 !important;
 }
 
-.note p {
-  margin: 10px 0;
-  color: #000000 !important;
+button, .item {
+  display: block;
+  width: 100%;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  padding: 14px;
+  margin: 0 0 13px;
+  text-align: left;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+button:focus, a:focus {
+  outline: 3px solid #000;
+}
+
+.meta {
+  font-size: 19px;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+
+#status {
+  font-size: 19px;
+  padding: 8px 0;
+}
+
+.article-title {
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1.5;
+  border-bottom: 3px solid #000;
+  padding-bottom: 16px;
+  margin-bottom: 12px;
+}
+
+.article-meta {
+  font-size: 20px;
+  border-bottom: 1px solid #000;
+  padding: 12px 0;
+  margin-bottom: 20px;
+  white-space: pre-wrap;
+}
+
+.article-content {
+  font-size: 26px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.push {
+  border: 2px solid #000;
+  padding: 13px;
+  margin: 14px 0;
+  font-size: 24px;
+  line-height: 1.7;
+}
+
+.push-tag {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.push-user {
+  font-size: 19px;
+  margin-left: 6px;
+}
+
+.error {
+  border: 3px solid #000;
+  padding: 16px;
+  white-space: pre-wrap;
+  margin: 16px 0;
 }
 
 footer {
-  border-top: 3px solid #000000;
-  margin-top: 36px;
-  padding-top: 18px;
-  text-align: center;
-  font-size: 20px;
-  color: #000000 !important;
+  border-top: 3px solid #000;
+  margin-top: 30px;
+  padding-top: 16px;
+  font-size: 18px;
 }
+
 </style>
 </head>
 
 <body>
-
 <header>
-  <h1>PTT 閱讀器</h1>
-  <div class="subtitle">Kindle Paperwhite 3 專用簡易入口</div>
+  <h1>PTT 大字閱讀器</h1>
+  <div class="small">Kindle Paperwhite 3｜白底黑字｜大字閱讀</div>
 </header>
 
-<h2>熱門看板</h2>
-
-<a class="board" href="https://www.ptt.cc/bbs/Gossiping/index.html">
-  八卦板 Gossiping
-  <span class="description">熱門話題與時事討論</span>
-</a>
-
-<a class="board" href="https://www.ptt.cc/bbs/C_Chat/index.html">
-  希洽 C_Chat
-  <span class="description">動漫、遊戲與 ACG</span>
-</a>
-
-<a class="board" href="https://www.ptt.cc/bbs/Stock/index.html">
-  股票板 Stock
-  <span class="description">股票與市場討論</span>
-</a>
-
-<a class="board" href="https://www.ptt.cc/bbs/MobileComm/index.html">
-  通訊板 MobileComm
-  <span class="description">手機與通訊產品</span>
-</a>
-
-<a class="board" href="https://www.ptt.cc/bbs/Lifeismoney/index.html">
-  省錢板 Lifeismoney
-  <span class="description">優惠、折扣與省錢資訊</span>
-</a>
-
-<a class="board" href="https://www.ptt.cc/bbs/WomenTalk/index.html">
-  女孩板 WomenTalk
-  <span class="description">生活與話題交流</span>
-</a>
-
-<a class="board" href="https://www.ptt.cc/bbs/NBA/index.html">
-  NBA
-  <span class="description">籃球賽事與球員討論</span>
-</a>
-
-<a class="board" href="https://www.ptt.cc/bbs/PC_Shopping/index.html">
-  電腦購物 PC_Shopping
-  <span class="description">電腦零組件與組裝</span>
-</a>
-
-<a class="board" href="https://www.ptt.cc/bbs/Steam/index.html">
-  Steam
-  <span class="description">PC 遊戲與平台資訊</span>
-</a>
-
-<a class="board" href="https://www.ptt.cc/bbs/Gamesale/index.html">
-  遊戲交易 Gamesale
-  <span class="description">遊戲與主機交易資訊</span>
-</a>
-
-<h2>其他功能</h2>
-
-<a class="board" href="https://www.ptt.cc/">
-  開啟 PTT 原站
-  <span class="description">瀏覽全部看板</span>
-</a>
-
-<div class="note">
-  <strong>使用提示</strong>
-  <p>1. 點選上方看板即可進入文章列表。</p>
-  <p>2. 點選文章後，可嘗試閱讀內文及推文。</p>
-  <p>3. 如果出現年齡確認、驗證畫面或空白頁，可能是 Kindle 舊版瀏覽器與 PTT 網站的相容性問題。</p>
-  <p>4. 本頁是看板入口，文章內容由 PTT 原站提供。</p>
-</div>
+<div id="status">正在啟動閱讀器……</div>
+<main id="app"></main>
 
 <footer>
-  Kindle Paperwhite 3 · PTT 閱讀入口
+  Kindle PTT Reader<br>
+  文章及推文來源：PTT
 </footer>
 
+<script>
+var API_BASE = "https://kindle-ptt-reader.roy43420.workers.dev";
+
+var app = document.getElementById("app");
+var statusBox = document.getElementById("status");
+
+function make(tag, cls, txt) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt !== undefined && txt !== null) n.textContent = txt;
+  return n;
+}
+
+function addButton(label, action) {
+  var b = make("button", "", label);
+  b.onclick = action;
+  app.appendChild(b);
+  return b;
+}
+
+function addHeading(label) {
+  app.appendChild(make("h2", "", label));
+}
+
+function clear() {
+  while (app.firstChild) app.removeChild(app.firstChild);
+}
+
+function request(path) {
+  return fetch(API_BASE + path)
+    .then(function(r) {
+      return r.text().then(function(t) {
+        var data;
+        try {
+          data = JSON.parse(t);
+        } catch (e) {
+          throw new Error("伺服器回傳的資料格式不正確");
+        }
+        if (!r.ok || data.error) {
+          throw new Error(data.error || ("HTTP " + r.status));
+        }
+        return data;
+      });
+    });
+}
+
+function showError(err) {
+  clear();
+  app.appendChild(make(
+    "div",
+    "error",
+    "目前無法取得資料。\n\n" +
+    (err && err.message ? err.message : "請稍後再試。") +
+    "\n\n請確認 Cloudflare Worker 已部署，且 PTT 允許讀取。"
+  ));
+  addButton("返回首頁", home);
+  statusBox.textContent = "讀取失敗";
+}
+
+function addArticleLink(item, index) {
+  var a = make("a", "item");
+  a.href = "#";
+  a.appendChild(make("div", "", (index ? index + ". " : "") + (item.title || "無標題")));
+
+  var meta = [
+    item.board || "",
+    item.author || "",
+    item.date || "",
+    item.count ? "推文：" + item.count : ""
+  ].filter(Boolean).join("｜");
+
+  if (meta) a.appendChild(make("div", "meta", meta));
+
+  a.onclick = function(e) {
+    e.preventDefault();
+    article(item.path);
+  };
+
+  app.appendChild(a);
+}
+
+function home() {
+  clear();
+  statusBox.textContent = "正在載入首頁……";
+
+  addButton("↻ 重新整理首頁", home);
+
+  addHeading("🔥 今日熱門文章");
+  var hot = make("div");
+  app.appendChild(hot);
+  hot.appendChild(make("p", "small", "正在讀取熱門文章……"));
+
+  addHeading("📚 看板列表");
+  var boardBox = make("div");
+  app.appendChild(boardBox);
+
+  request("/api/hot").then(function(items) {
+    while (hot.firstChild) hot.removeChild(hot.firstChild);
+
+    if (!items.length) {
+      hot.appendChild(make("p", "", "目前沒有取得熱門文章。"));
+      return;
+    }
+
+    items.forEach(function(item, i) {
+      var a = make("a", "item");
+      a.href = "#";
+      a.appendChild(make("div", "", (i + 1) + ". " + item.title));
+      a.appendChild(make("div", "meta",
+        (item.board || "") + (item.count ? "｜推文：" + item.count : "")
+      ));
+      a.onclick = function(e) {
+        e.preventDefault();
+        article(item.path);
+      };
+      hot.appendChild(a);
+    });
+  }).catch(function(err) {
+    while (hot.firstChild) hot.removeChild(hot.firstChild);
+    hot.appendChild(make("p", "error", "熱門文章載入失敗：" + err.message));
+  });
+
+  request("/api/boards").then(function(boards) {
+    while (boardBox.firstChild) boardBox.removeChild(boardBox.firstChild);
+
+    boards.forEach(function(board) {
+      var b = make("button", "", board.label + "（" + board.name + "）");
+      b.onclick = function() {
+        openBoard(board.name, board.label);
+      };
+      boardBox.appendChild(b);
+    });
+
+    statusBox.textContent = "閱讀器已就緒";
+  }).catch(function(err) {
+    boardBox.appendChild(make("p", "error", err.message));
+    statusBox.textContent = "部分資料載入失敗";
+  });
+}
+
+function openBoard(name, label) {
+  clear();
+  statusBox.textContent = "正在載入看板……";
+  addButton("← 返回首頁", home);
+  addHeading(label + " 文章列表");
+
+  request("/api/board?name=" + encodeURIComponent(name))
+    .then(function(data) {
+      clear();
+      addButton("← 返回首頁", home);
+      addHeading(label + " 文章列表");
+
+      if (!data.items || !data.items.length) {
+        app.appendChild(make("p", "", "沒有取得文章，可能是 PTT 暫時無法連線。"));
+        return;
+      }
+
+      data.items.forEach(function(item, i) {
+        addArticleLink(item, i + 1);
+      });
+
+      statusBox.textContent = label + "｜" + data.items.length + " 篇文章";
+    })
+    .catch(showError);
+}
+
+function article(path) {
+  clear();
+  statusBox.textContent = "正在載入文章及推文……";
+  addButton("← 返回首頁", home);
+  app.appendChild(make("p", "", "正在讀取文章，請稍候。"));
+
+  request("/api/article?path=" + encodeURIComponent(path))
+    .then(function(data) {
+      var a = data.article || {};
+      clear();
+
+      addButton("← 返回首頁", home);
+
+      app.appendChild(make("div", "article-title", a.title || "PTT 文章"));
+      app.appendChild(make("div", "article-meta",
+        [a.author, a.board, a.date].filter(Boolean).join("\n")
+      ));
+
+      addHeading("文章內文");
+      app.appendChild(make(
+        "div",
+        "article-content",
+        a.content || "未能取得文章內文。"
+      ));
+
+      addHeading("推文（" + ((a.pushes || []).length) + " 則）");
+
+      if (!a.pushes || !a.pushes.length) {
+        app.appendChild(make("p", "", "沒有取得推文，或文章沒有推文。"));
+      } else {
+        a.pushes.forEach(function(p) {
+          var box = make("div", "push");
+          box.appendChild(make("span", "push-tag", p.tag + " "));
+          box.appendChild(make("span", "push-user", p.user));
+          box.appendChild(make("div", "", p.text));
+          if (p.time) box.appendChild(make("div", "meta", p.time));
+          app.appendChild(box);
+        });
+      }
+
+      addButton("回到首頁", home);
+      statusBox.textContent = "文章載入完成";
+    })
+    .catch(showError);
+}
+
+home();
+</script>
 </body>
 </html>
